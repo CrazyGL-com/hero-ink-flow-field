@@ -1,0 +1,235 @@
+{
+	"name": "Ink Flow Field",
+	"slug": "ink-flow-field",
+	"version": 1,
+	"description": "On a near-white page, thousands of very thin charcoal lines drift along a divergence-free curl-noise flow field, leaving long curved trails that layer into delicate spirograph and flower-like ink patterns. Minimal, monochrome, calm.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"ink",
+		"flow-field",
+		"curl-noise",
+		"particles",
+		"trails",
+		"monochrome",
+		"minimal",
+		"generative",
+		"calm"
+	],
+	"category": "Atmospheric",
+	"featured": false,
+	"dateCreated": 1781913600000,
+	"poster": "/images/heroes/ink-flow-field.png",
+	"install": {
+		"package": "@crazygl/hero-ink-flow-field"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1180,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": false,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"scrollTracking": false,
+		"interactive": true,
+		"supportsTransparency": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Carved in calm.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "Thin lines of ink drift through an invisible current, layering into quiet, flower-like patterns. Move the cursor to bend the flow.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>A divergence-free current</h2><p>Every line follows a curl-noise flow field \u2014 smooth, organic, and impossible to tangle. The strokes never converge into knots.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Layered by patience</h2><p>The canvas barely fades each frame, so thousands of faint passes accumulate into delicate, spirograph-like ink.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Carved in calm.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Flow",
+				"fields": [
+					{
+						"id": "particleCount",
+						"label": "Particle count",
+						"type": "slider",
+						"default": 3500,
+						"min": 500,
+						"max": 8000,
+						"step": 100,
+						"description": "Number of ink lines flowing at once. More builds the pattern faster and denser; fewer reads as airier and sparse."
+					},
+					{
+						"id": "flowScale",
+						"label": "Flow scale",
+						"type": "slider",
+						"default": 1,
+						"min": 0.2,
+						"max": 3,
+						"step": 0.01,
+						"description": "Spatial frequency of the curl-noise field. Low values make long sweeping arcs; high values make tight, busy swirls."
+					},
+					{
+						"id": "flowSpeed",
+						"label": "Flow speed",
+						"type": "slider",
+						"default": 1,
+						"min": 0,
+						"max": 3,
+						"step": 0.01,
+						"description": "How fast the field evolves and how fast lines advect. 0 freezes the field into static streamlines."
+					},
+					{
+						"id": "lineWidth",
+						"label": "Line width",
+						"type": "slider",
+						"default": 0.6,
+						"min": 0.2,
+						"max": 2,
+						"step": 0.05,
+						"unit": "px",
+						"description": "Stroke thickness of each ink line. Hairline values keep the build-up delicate."
+					},
+					{
+						"id": "lineDarkness",
+						"label": "Line darkness",
+						"type": "slider",
+						"default": 0.55,
+						"min": 0,
+						"max": 1,
+						"step": 0.01,
+						"description": "Per-stroke ink opacity. Low keeps individual passes faint so layering does the work; high makes each line bolder."
+					},
+					{
+						"id": "trailFade",
+						"label": "Trail fade",
+						"type": "slider",
+						"default": 0.056,
+						"min": 0.004,
+						"max": 0.1,
+						"step": 0.001,
+						"description": "How quickly old ink fades back toward the page each frame. Lower = longer, more persistent trails that layer into a denser web; higher keeps more white space between the strands."
+					}
+				]
+			},
+			{
+				"label": "Colour",
+				"fields": [
+					{
+						"id": "inkColor",
+						"label": "Ink colour",
+						"type": "color",
+						"default": "#2a2a2e",
+						"description": "Colour of the flowing lines. Charcoal and deep greys read as classic ink."
+					},
+					{
+						"id": "backgroundColor",
+						"label": "Background",
+						"type": "color",
+						"default": "#f4f4f2",
+						"showWhen": {
+							"transparent": false
+						},
+						"description": "The paper. A warm off-white keeps the monochrome calm and high-key."
+					}
+				]
+			},
+			{
+				"label": "Interaction",
+				"fields": [
+					{
+						"id": "pointerSwirl",
+						"label": "Pointer swirl",
+						"type": "slider",
+						"default": 0.8,
+						"min": 0,
+						"max": 2,
+						"step": 0.01,
+						"description": "How strongly the cursor bends the flow into a vortex around it. 0 leaves the field untouched."
+					}
+				]
+			},
+			{
+				"label": "Backdrop",
+				"fields": [
+					{
+						"id": "transparent",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false
+					}
+				]
+			}
+		]
+	}
+}
